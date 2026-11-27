@@ -161,7 +161,7 @@ With only 59 chunks, embeddings find exact terms like `VPN-809` too. Keyword sea
 
 ## Quick start
 
-Needs Docker, Python 3.11+ and [Ollama](https://ollama.com) with `qwen3:8b` (`ollama pull qwen3:8b`).
+Needs Docker, Python 3.11+ and [Ollama](https://ollama.com) with two models: `ollama pull qwen3:8b` and `ollama pull llama3.1:8b`.
 
 ```bash
 make setup    # virtualenv and dependencies
@@ -171,7 +171,7 @@ make seed     # demo tickets
 make api      # chat at http://localhost:8000, API docs at /docs
 ```
 
-Copy `.env.example` to `.env` and point it at a model:
+Copy `.env.example` to `.env` (`cp .env.example .env`). It's already set up for Ollama:
 
 ```bash
 LLM_BASE_URL=http://localhost:11434/v1
@@ -179,6 +179,8 @@ LLM_MODEL=llama3.1:8b          # plain question answering (/ask)
 AGENT_MODEL=qwen3:8b           # the agent
 AGENT_REASONING_EFFORT=none    # switches off qwen3's slow thinking step
 ```
+
+It also lists the settings for OpenAI, Azure OpenAI and Groq.
 
 Then `make test`, `make eval-agent`, `make eval` or `make eval-answers`.
 
