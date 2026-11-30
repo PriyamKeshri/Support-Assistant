@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- The retrieval chart in the README, from evals/results/retrieval.json. Rendered by render.sh. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || "light"</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=block">
+<link rel="stylesheet" href="style.css">
+<style>
+  .figure { width: 920px; height: 262px; padding: 24px 28px; }
+  h2 { font: 600 16px/1.2 "Space Grotesk", sans-serif; }
+  .note { margin-top: 4px; color: var(--text-2); font-size: 13px; }
+  .chart { position: relative; margin-top: 18px; }
+  .heads, .row { display: grid; grid-template-columns: 150px 1fr 124px; align-items: center; column-gap: 16px; }
+  .heads { margin-bottom: 6px; color: var(--muted); font: 500 10.5px/1 "JetBrains Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+  .heads span:last-child { text-align: right; }
+  .row { height: 36px; }
+  .name { color: var(--text-2); font-size: 14px; }
+  .track { position: relative; height: 100%; border-left: 1px solid var(--hairline); }
+  .bar {
+    position: absolute; left: 0; top: 50%; height: 20px; transform: translateY(-50%);
+    border-radius: 0 4px 4px 0; background: var(--bar);
+  }
+  .value { position: absolute; top: 50%; transform: translate(10px, -50%); font: 600 14px/1 "Space Grotesk", sans-serif; }
+  .ms { color: var(--text-2); font: 400 13px/1 "JetBrains Mono", monospace; text-align: right; }
+  .best .name { color: var(--text); font-weight: 600; }
+  .best .bar { background: var(--accent); }
+  .best .ms { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="figure">
+  <h2>How often the right policy section is ranked first</h2>
+  <p class="note">Hit@1 on 78 labelled questions over 9 policies, by search mode</p>
+  <div class="chart" id="chart">
+    <div class="heads"><span></span><span>Hit@1</span><span>Median latency</span></div>
+  </div>
+</div>
+<script>
+  // name, Hit@1, median latency
+  const rows = [
+    ["Keyword", 0.56, "0.4 ms"],
+    ["Semantic", 0.80, "16 ms"],
+    ["Hybrid (RRF)", 0.72, "18 ms"],
+    ["Hybrid + rerank", 0.89, "95 ms"],
+  ];
+  const best = Math.max(...rows.map((r) => r[1]));
+  const chart = document.getElementById("chart");
+  for (const [name, hit, ms] of rows) {
+    const row = document.createElement("div");
+    row.className = "row" + (hit === best ? " best" : "");
+    row.innerHTML = `<span class="name"></span><div class="track"><div class="bar"></div><span class="value"></span></div><span class="ms"></span>`;
+    row.querySelector(".name").textContent = name;
+    row.querySelector(".bar").style.width = `${hit * 100}%`;
+    row.querySelector(".value").style.left = `${hit * 100}%`;
+    row.querySelector(".value").textContent = hit.toFixed(2);
+    row.querySelector(".ms").textContent = ms;
+    chart.append(row);
+  }
+</script>
+</body>
+</html>

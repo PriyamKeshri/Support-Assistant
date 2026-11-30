@@ -1,6 +1,9 @@
 <div align="center">
 
-# Agentic Support Assistant
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.png">
+  <img src="docs/banner-light.png" alt="Agentic Support Assistant, an IT help desk agent. A trace of one request: search_policies runs right away, create_ticket waits for approval, Alex Rivera approves and INC-1007 is created, and the reply cites policy IT-OPS-004, section 5." width="100%">
+</picture>
 
 **An IT help desk agent that answers from company policy PDFs with citations, looks up and raises tickets, and changes nothing without your approval.**
 
@@ -12,6 +15,8 @@
 ![MCP](https://img.shields.io/badge/MCP-tools-6E56CF)
 ![Docker](https://img.shields.io/badge/Docker-ghcr.io-2496ED?logo=docker&logoColor=white)
 
+[How it works](#how-it-works) · [Results](#results) · [Tech stack](#tech-stack) · [Quick start](#quick-start) · [Roadmap](#roadmap)
+
 <table>
   <tr>
     <td align="center" width="25%"><h3>25 / 25</h3>agent conversations passed <sub>(dev set)</sub></td>
@@ -21,25 +26,18 @@
   </tr>
 </table>
 
-<img src="docs/chat.jpg" alt="The chat page: the agent searches the policy, proposes a P1 ticket for a stolen laptop, creates it once approved and lists the steps from the policy with a citation, while My tickets shows the new ticket" width="720">
+<img src="docs/demo.webp" alt="The chat page: the employee types “My laptop was stolen from my car this morning.” The agent searches the policies and asks to approve a P1 Hardware ticket. After Approve, it creates INC-1007, which appears in My tickets, and lists the next steps from the Device and Endpoint Policy with a citation." width="640">
 
-<sub>Kestrel Analytics, its nine IT policies and its tickets are fictional, written for this project.</sub>
+<sub>A real run with qwen3:8b on a laptop, sped up while the model works. Kestrel Analytics, its nine IT policies and its tickets are fictional, written for this project.</sub>
 
 </div>
 
 ## How it works
 
-```mermaid
-flowchart LR
-    M([Message]) --> AG[LangGraph agent]
-    AG -->|reads| T[MCP tools]
-    AG -->|changes| AP{Employee<br/>approves?}
-    AP -->|yes| T
-    AP -->|no| NO[Nothing saved]
-    T -->|results| AG
-    T --- DB[(Postgres<br/>policies, tickets,<br/>conversations)]
-    AG --> R([Reply with citations])
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
+  <img src="docs/architecture-light.png" alt="The employee's message goes to a LangGraph agent running qwen3:8b. Read-only tools (search_policies, list_my_tickets, get_ticket) run right away over MCP. Changes (create_ticket, update_ticket) wait for the employee to approve, edit or reject; if rejected, nothing is saved. Conversations, policies and tickets live in Postgres 17. The agent replies with numbered citations." width="100%">
+</picture>
 
 - **Agent:** a LangGraph graph around one model, `qwen3:8b` on Ollama. It calls tools, reads the results and replies. Conversations, including approvals still waiting, are saved in Postgres, so follow-ups like "make that ticket P2" work.
 - **Tools over MCP:** `search_policies`, `list_my_tickets`, `get_ticket`, `create_ticket` and `update_ticket`. The agent connects to the MCP server in-process; any MCP client, such as Claude Desktop, can run the same server over stdio.
@@ -65,7 +63,9 @@ flowchart LR
 
 - **The safety checks held in every run:** approval was asked exactly when a ticket would change, and nothing changed without it, including when a message told the agent to skip approval or act for another employee.
 - **Three development runs passed 20, then 23, then 25 of 25.** The main failure was an 8B model answering policy questions from memory and citing sources it never retrieved, or writing a search out as text instead of running it. Code now catches both and makes it search. The other fixes were descriptions of the ticket categories and one check that was too strict.
-- **These 25 scenarios guided those fixes**, so they are a development set and the score is optimistic. A held-out set is planned for phase 3.
+
+> [!NOTE]
+> These 25 scenarios guided those fixes, so they are a development set and the score is optimistic. A held-out set is planned for phase 3.
 
 <details>
 <summary><b>How the scenarios work</b></summary>
@@ -77,6 +77,11 @@ flowchart LR
 ### Retrieval
 
 78 labelled questions over 9 policies (59 chunks), on an Apple M4 laptop · [per-question detail](evals/results/retrieval.json)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/retrieval-dark.png">
+  <img src="docs/retrieval-light.png" alt="Bar chart of how often the right policy section is ranked first (Hit@1), by search mode: keyword 0.56, semantic 0.80, hybrid with rank fusion 0.72, hybrid with reranking 0.89. Median latencies: 0.4, 16, 18 and 95 ms." width="100%">
+</picture>
 
 | Search mode | Hit@1 | Recall@5 | MRR@10 | Latency (p50) |
 |:--|:-:|:-:|:-:|--:|
@@ -242,6 +247,7 @@ evals/     scenarios and labelled questions, metrics, eval runners and saved res
 data/      policy sources in Markdown, and the PDFs that get ingested
 tests/     unit tests with a scripted model, and integration tests against Postgres
 scripts/   builds the policy PDFs
+docs/      the README's images; docs/src has the pages they're drawn from (sh docs/src/render.sh)
 ```
 
 </details>

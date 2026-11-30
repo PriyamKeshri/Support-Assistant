@@ -1,0 +1,67 @@
+/* Shared look for the README images. render.sh draws each page in both themes. */
+:root {
+  --surface: #f6f8fa;
+  --card: #ffffff;
+  --border: #d1d9e0;
+  --hairline: #e1e6eb;
+  --text: #1f2328;
+  --text-2: #59636e;
+  --muted: #7d8793;
+  --dot: rgba(31, 35, 40, 0.11);
+  --accent: #2f5bd3;
+  --accent-text: #2f5bd3;
+  --glow: rgba(47, 91, 211, 0.13);
+  --cite-bg: #e3e9fb;
+  --cite-text: #1f3f99;
+  --amber: #d4a72c;
+  --amber-bg: #fff6e0;
+  --amber-border: #f0d68f;
+  --amber-text: #8a5a00;
+  --green: #1a7f37;
+  --green-bg: #e4f6e9;
+  --green-border: #b7e3c3;
+  --bar: #848d97;
+  --shadow: 0 1px 2px rgba(31, 35, 40, 0.05), 0 10px 28px rgba(31, 35, 40, 0.08);
+}
+:root[data-theme="dark"] {
+  --surface: #151b23;
+  --card: #0f141b;
+  --border: #3d444d;
+  --hairline: #2a313b;
+  --text: #f0f6fc;
+  --text-2: #9ba3ad;
+  --muted: #7d8590;
+  --dot: rgba(240, 246, 252, 0.09);
+  --accent: #5b84f0;
+  --accent-text: #86a6ff;
+  --glow: rgba(91, 132, 240, 0.17);
+  --cite-bg: #26324f;
+  --cite-text: #c3d0ff;
+  --amber: #d29922;
+  --amber-bg: #2e2610;
+  --amber-border: #6b5a1f;
+  --amber-text: #e3b341;
+  --green: #3fb950;
+  --green-bg: rgba(46, 160, 67, 0.14);
+  --green-border: rgba(63, 185, 80, 0.4);
+  --bar: #6e7781;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; }
+body {
+  color: var(--text);
+  font: 500 14px/1.45 "Space Grotesk", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+code, .mono { font-family: "JetBrains Mono", monospace; }
+
+/* the image itself: a rounded card that fills the window render.sh opens */
+.figure {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- The README banner. Rendered by render.sh to docs/banner-light.png and docs/banner-dark.png. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || "light"</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=block">
+<link rel="stylesheet" href="style.css">
+<style>
+  .figure { width: 1000px; height: 320px; }
+  .dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(var(--dot) 1.1px, transparent 1.5px);
+    background-size: 18px 18px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 75%);
+  }
+  .glow {
+    position: absolute; right: -140px; top: -190px; width: 700px; height: 700px;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+  }
+
+  .intro { position: absolute; left: 52px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--accent-text); font: 600 13px/1 "JetBrains Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; border-radius: 1px; background: var(--accent); }
+  h1 { margin: 18px 0 22px; font: 700 54px/1 "Space Grotesk", sans-serif; letter-spacing: -0.035em; }
+  .stack { color: var(--text-2); font: 500 14px/1 "JetBrains Mono", monospace; }
+  .stack b { color: var(--muted); font-weight: 400; padding: 0 6px; }
+
+  .trace {
+    position: absolute; right: 40px; top: 50%; transform: translateY(-50%); width: 452px;
+    padding: 14px 18px 8px;
+    border: 1px solid var(--border); border-radius: 12px; background: var(--card); box-shadow: var(--shadow);
+  }
+  .head {
+    display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; margin-bottom: 4px;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--muted); font: 500 11.5px/1.2 "JetBrains Mono", monospace;
+  }
+  .head span:first-child { letter-spacing: 0.12em; text-transform: uppercase; }
+  ol { position: relative; list-style: none; }
+  ol::before { content: ""; position: absolute; left: 6px; top: 22px; bottom: 22px; width: 1.5px; background: var(--hairline); }
+  li { position: relative; display: flex; align-items: center; gap: 10px; height: 44px; padding-left: 26px; }
+  li > i { position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 14px; height: 14px; }
+  .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--card); }
+  .diamond::after { content: ""; width: 9px; height: 9px; transform: rotate(45deg); border-radius: 1.5px; background: var(--amber); box-shadow: 0 0 0 3px var(--card); }
+  .check { border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--card); }
+  .check svg { width: 9px; height: 9px; }
+  li code { font-size: 14px; font-weight: 600; }
+  .arg { overflow: hidden; color: var(--text-2); font: 400 13px/1 "JetBrains Mono", monospace; white-space: nowrap; text-overflow: ellipsis; }
+  .who { font-size: 14px; font-weight: 600; color: var(--green); }
+  .chip {
+    flex: none; margin-left: auto; padding: 4px 9px; border: 1px solid var(--border); border-radius: 999px;
+    color: var(--text-2); font: 600 12px/1 "Space Grotesk", sans-serif; white-space: nowrap;
+  }
+  .chip.amber { border-color: var(--amber-border); background: var(--amber-bg); color: var(--amber-text); }
+  .chip.green { border-color: var(--green-border); background: var(--green-bg); color: var(--green); }
+  .chip.cite { display: flex; align-items: center; gap: 6px; border: 0; background: var(--cite-bg); color: var(--cite-text); }
+  .chip.cite b { display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: var(--card); font-size: 10px; }
+  .pause { display: inline-block; width: 7px; height: 8px; margin-right: 5px; border-left: 2.5px solid currentColor; border-right: 2.5px solid currentColor; vertical-align: -0.5px; }
+</style>
+</head>
+<body>
+<div class="figure">
+  <div class="dots"></div>
+  <div class="glow"></div>
+
+  <div class="intro">
+    <p class="eyebrow">IT help desk agent</p>
+    <h1>Agentic Support<br>Assistant</h1>
+    <p class="stack">LangGraph<b>·</b>MCP<b>·</b>Postgres + pgvector<b>·</b>Ollama</p>
+  </div>
+
+  <div class="trace">
+    <p class="head"><span>Agent trace</span><span>“My laptop was stolen from my car…”</span></p>
+    <ol>
+      <li><i class="dot"></i><code>search_policies</code><span class="arg">“stolen laptop”</span><span class="chip">read-only</span></li>
+      <li><i class="diamond"></i><code>create_ticket</code><span class="arg">P1 · Hardware</span><span class="chip amber"><span class="pause"></span>waits for approval</span></li>
+      <li><i class="check"><svg viewBox="0 0 10 10"><path d="M2 5.2 4.2 7.3 8 3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="who">Alex Rivera approved</span><span class="chip green">INC-1007 created</span></li>
+      <li><i class="dot"></i><code>reply</code><span class="arg">steps from the policy</span><span class="chip cite"><b>1</b>IT-OPS-004 §5</span></li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>
